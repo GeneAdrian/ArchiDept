@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ page_title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 10px;
+        }
+        h1 { color: #222; }
+        a { text-decoration: none; color: blue; }
+    </style>
+</head>
+<body>
+    <h1>{{ page_title }}</h1>
+    <h3>Student: {{ student_name }}</h3>
+
+    <div class="card">
+        <p><strong>Average Score:</strong> {{ performance.average_score }}%</p>
+        <p><strong>Rank:</strong> {{ performance.rank }}</p>
+        <p><strong>Remarks:</strong> {{ performance.remarks }}</p>
+    </div>
+
+    <a href="/">⬅ Back to Dashboard</a>
+</body>
+</html>

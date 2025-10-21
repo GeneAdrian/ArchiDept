@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+        .container {
+            padding: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .student-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .student-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-right: 20px;
+            object-fit: cover;
+        }
+        .student-details p {
+            margin: 5px 0;
+        }
+
+        .performance-section {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .performance-box {
+            background: white;
+            border-radius: 12px;
+            width: 230px;
+            height: 230px;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        .performance-box:hover {
+            transform: scale(1.05);
+            background: #ecf0f1;
+        }
+
+        .circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(#3498db calc(var(--percent) * 1%), #e0e0e0 0%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px auto;
+            transition: 0.5s ease-in-out;
+        }
+        .circle span {
+            background: white;
+            border-radius: 50%;
+            width: 90px;
+            height: 90px;
+            line-height: 90px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+            display: inline-block;
+        }
+
+        a.box-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-top: 10px;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <header>Student Dashboard</header>
+
+    <div class="container">
+        <div class="student-card">
+            <img src="{% static 'Information_System/images/avatar.png' %}" alt="Avatar">
+            <div class="student-details">
+                <p><strong>Name:</strong> {{ name }}</p>
+                <p><strong>Student No.:</strong> {{ number }}</p>
+                <p><strong>Course:</strong> {{ course }}</p>
+                <p><strong>Academic Year:</strong> {{ ay }}</p>
+            </div>
+        </div>
+
+        <div class="performance-section">
+            <a href="{% url 'individual' %}" class="box-link">
+                <div class="performance-box" style="--percent: {{ individual }}">
+                    <div class="circle"><span>{{ individual }}%</span></div>
+                    <h2>Individual</h2>
+                </div>
+            </a>
+
+            <a href="{% url 'integration' %}" class="box-link">
+                <div class="performance-box" style="--percent: {{ integration }}">
+                    <div class="circle"><span>{{ integration }}%</span></div>
+                    <h2>Integration</h2>
+                </div>
+            </a>
+
+            <a href="{% url 'overall' %}" class="box-link">
+                <div class="performance-box" style="--percent: {{ overall }}">
+                    <div class="circle"><span>{{ overall }}%</span></div>
+                    <h2>Overall</h2>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Animate the progress circles smoothly
+        document.querySelectorAll('.performance-box').forEach(box => {
+            let percent = parseInt(box.style.getPropertyValue('--percent'));
+            let circle = box.querySelector('.circle');
+            let i = 0;
+            let interval = setInterval(() => {
+                if (i >= percent) clearInterval(interval);
+                circle.style.background = `conic-gradient(#3498db ${i * 3.6}deg, #e0e0e0 0deg)`;
+                circle.querySelector('span').textContent = i + '%';
+                i++;
+            }, 15);
+        });
+    </script>
+</body>
+</html>
