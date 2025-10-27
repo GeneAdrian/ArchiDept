@@ -2,28 +2,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>{{ page_title }}</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        .subject-card {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 10px;
-        }
-        h1 { color: #222; }
-        a { text-decoration: none; color: blue; }
-    </style>
+  <meta charset="UTF-8">
+  <title>{{ page_title }}</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: #2c3e50;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      position: relative;
+    }
+
+    .navbar h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .navbar .links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar .links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .navbar .links a:hover {
+      color: #1abc9c;
+    }
+
+    /* Hamburger menu */
+    .hamburger {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .navbar .links {
+        display: none;
+        flex-direction: column;
+        background-color: #2c3e50;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 180px;
+        text-align: right;
+        padding: 15px;
+        border-radius: 0 0 0 10px;
+      }
+
+      .navbar .links.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: block;
+      }
+    }
+
+    /* MAIN CONTENT */
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 25px 40px;
+    }
+
+    h2 {
+      color: #2c3e50;
+      border-bottom: 2px solid #1abc9c;
+      padding-bottom: 5px;
+      margin-bottom: 20px;
+    }
+
+    .student-name {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .subject-card {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .subject-card:hover {
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .subject-name {
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .subject-score {
+      float: right;
+      color: #1abc9c;
+      font-weight: 600;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 25px;
+      text-decoration: none;
+      color: #1abc9c;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
     <h1>{{ page_title }}</h1>
-    <h3>Student: {{ student_name }}</h3>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <div class="links" id="nav-links">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'profile' %}">Profile</a>
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <h2>Individual Course Grades</h2>
+    <div class="student-name">Student: {{ student_name }}</div>
+
     {% for subject in subjects %}
-        <div class="subject-card">
-            <strong>{{ subject.name }}</strong> — {{ subject.score }}%
-        </div>
+      <div class="subject-card">
+        <span class="subject-name">{{ subject.name }}</span>
+        <span class="subject-score">{{ subject.score }}%</span>
+      </div>
+    {% empty %}
+      <p>No subjects available.</p>
     {% endfor %}
-    <a href="/">⬅ Back to Dashboard</a>
+
+    <a href="{% url 'dashboard' %}" class="back-link">⬅ Back to Dashboard</a>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('active');
+    }
+  </script>
+
 </body>
 </html>

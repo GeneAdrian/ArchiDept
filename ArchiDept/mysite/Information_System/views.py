@@ -1,4 +1,6 @@
 from django.shortcuts import render
+from django.shortcuts import redirect
+from django.contrib.auth import logout
 
 # 🏠 Dashboard page
 def dashboard(request):
@@ -60,3 +62,15 @@ def overall_page(request):
         'performance': performance,
     }
     return render(request, 'overall.html', context)
+
+#Student Profile
+
+def profile(request):
+    return render(request, 'profile.html')
+
+def logout_view(request):
+    """Logs out the current user and redirects to the login page."""
+    logout(request)
+    return redirect('login')  # make sure you have a 'login' route defined
+
+
